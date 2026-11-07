@@ -1,21 +1,23 @@
-# Movie Data Wrangling & Analysis Project (TMDB 5000)
+# Фильмы TMDB 5000: очистка данных и факторы успеха
 
-##  Project Overview
-This project focuses on the end-to-end Data Wrangling and Exploratory Data Analysis (EDA) process using the TMDB 5000 Movies dataset. The main goal is to clean raw, messy data, handle missing values, parse complex string-formatted JSON fields (such as genres, keywords, production companies), and prepare a comprehensive, structured dataset for downstream analysis, business insights, or predictive modeling.
+Беру сырой датасет [TMDB 5000](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata), привожу его в порядок и смотрю, как бюджет, жанр и год выхода связаны с оценками и сборами.
 
-##  Tech Stack & Tools
-* **Language:** Python 3.x
-* **Data Manipulation:** Pandas, NumPy
-* **Data Parsing:** `ast` (Abstract Syntax Trees), `json`
-* **Visualization:** Matplotlib, Seaborn
+## Что сделано
 
-## Repository Structure
-```text
-├── data/
-│   ├── raw/
-│   │   └── tmdb_5000_movies.csv      # Original raw dataset
-│   └── processed/
-│       └── movies_cleaned.csv         # Final cleaned dataset
-├── notebooks/
-│   └── data_wrangling.ipynb           # Step-by-step Jupyter Notebook
-└── README.md                          # Project documentation
+- **Оценка качества данных.** Пропуски в `homepage` (64%) и `tagline` (18%), нулевые бюджеты и сборы у сотен фильмов, жанры и компании хранятся строками с JSON.
+- **Очистка.** Нулевые бюджет и сборы трактую как отсутствие данных и убираю такие фильмы (осталось 3229 из 4803). JSON-колонки разбираю в списки, вместо почти пустого `homepage` оставляю флаг `has_homepage`.
+- **Анализ.** Связь бюджета и сборов в логарифмической шкале (корреляция 0,66), средние оценки по жанрам, оценки и бюджеты по годам.
+
+## Главное
+
+- Бюджет связан со сборами, но объясняет их лишь частично.
+- Документальные, исторические и военные фильмы оценивают выше всего (около 6,8), комедии и ужасы ниже всего (6,1 и 5,9).
+- Бюджеты за десятилетия выросли в разы, а средняя оценка почти не изменилась.
+
+## Файлы
+
+- `data_wrangling.ipynb` — весь анализ
+- `tmdb_5000_movies.csv` — исходные данные
+- `movies_cleaned.csv` — данные после очистки
+
+Python: pandas, NumPy, Matplotlib.
